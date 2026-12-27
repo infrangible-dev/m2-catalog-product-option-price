@@ -57,6 +57,36 @@ class Data
      */
     public function getItemOptionPrices(AbstractItem $item): array
     {
+        $product = $item->getProduct();
+        $optionPrices = [];
+
+        foreach ($this->getItemOptionBasePrices($item) as $optionId => $optionPrice) {
+            $optionProduct = $product->getOptionById($optionId)?->getProduct() ?? $product;
+
+            $optionPrices[ $optionId ] = $this->floatValue(
+                $this->catalogHelper->getTaxPrice($optionProduct, $optionPrice, true)
+            );
+        }
+
+        return $optionPrices;
+    }
+
+    /**
+     * Returns the prices of the selected options of the quote item as configured by option ID.
+     *
+     * The prices are in the base currency and include tax if the prices of the products do. Percent prices are
+     * calculated.
+     *
+     * Observers of the event "catalog_product_get_option_price" can change the price of each option. Options that
+     * Magento cannot create a group for are left out.
+     *
+     * @param AbstractItem $item
+     *
+     * @return float[]
+     * @phpstan-return array<int, float>
+     */
+    public function getItemOptionBasePrices(AbstractItem $item): array
+    {
         // Magento declares the option as always set, it is null if the item has no options
         /** @var OptionInterface|null $optionIdsOption */
         $optionIdsOption = $item->getOptionByCode('option_ids');
@@ -118,13 +148,7 @@ class Data
 
             $this->eventManager->dispatch('catalog_product_get_option_price', ['data' => $transportObject]);
 
-            $optionPrices[ (int)$optionId ] = $this->floatValue(
-                $this->catalogHelper->getTaxPrice(
-                    $productOption->getProduct(),
-                    $this->floatValue($transportObject->getData('option_price')),
-                    true
-                )
-            );
+            $optionPrices[ (int)$optionId ] = $this->floatValue($transportObject->getData('option_price'));
         }
 
         return $optionPrices;

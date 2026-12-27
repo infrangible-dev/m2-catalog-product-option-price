@@ -92,6 +92,7 @@ class DataTest extends TestCase
         );
 
         $this->assertSame([1 => 11.9], $helper->getItemOptionPrices($item));
+        $this->assertSame([1 => 10.0], $helper->getItemOptionBasePrices($item));
     }
 
     /**

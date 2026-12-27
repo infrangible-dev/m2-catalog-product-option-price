@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.2
+
+### Added
+
+- `Helper\Data::getItemOptionBasePrices()` returns the option prices of a quote item as configured, in the base currency
+  and without converting the tax. `getItemOptionPrices()` depends on the tax display settings of the catalog, because
+  Magento's `getTaxPrice()` does.
+
 ## 3.0.1
 
 ### Changed

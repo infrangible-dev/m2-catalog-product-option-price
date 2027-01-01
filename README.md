@@ -31,6 +31,10 @@ adds the prices of options with an own product as unattached price, and
 [Infrangible Bundle Option Qty Price](https://www.infrangible.dev/modules/bundle-option-qty-price) changes option
 prices by quantity.
 
+## Hyvä
+
+The module works with Luma and with the Hyvä theme; no companion module is needed.
+
 ## Requirements
 
 - Magento 2.4.6 to 2.4.9
